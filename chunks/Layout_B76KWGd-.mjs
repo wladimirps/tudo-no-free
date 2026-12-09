@@ -30818,7 +30818,7 @@ var $$CustomStyles = createComponent(($$result, $$props, $$slots) => {
     --aw-color-text-muted: rgb(16 16 16 / 66%);
     --aw-color-bg-page: rgb(255 255 255);
 
-    --aw-color-bg-page-dark: rgb(8 9 10);
+    --aw-color-bg-page-dark: rgb(10 17 40);
 
     ::selection {
       background-color: lavender;
@@ -30837,13 +30837,42 @@ var $$CustomStyles = createComponent(($$result, $$props, $$slots) => {
     --aw-color-text-heading: rgb(247, 248, 248);
     --aw-color-text-default: rgb(229 236 246);
     --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(8 9 10);
+    --aw-color-bg-page: rgb(10 17 40);
 
     ::selection {
       background-color: black;
       color: snow;
     }
   }
+
+  /* Tudo no Free — comparativo (design AppTest) */
+  .vs-card { display: grid; grid-template-columns: 1fr auto 1fr; border-radius: 1rem; overflow: hidden; border: 1px solid rgb(255 255 255 / 12%); }
+  @media (max-width: 640px) { .vs-card { grid-template-columns: 1fr; } }
+  .vs-panel { padding: 1.5rem; }
+  .vs-panel-pago { background: rgb(23 37 84); }
+  .vs-panel-gratis { background: rgb(6 78 59); }
+  .vs-badge { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; margin: auto; border-radius: 9999px; background: rgb(1 97 239); color: #fff; font-weight: 800; }
+  .badge-pago, .badge-gratis { display: inline-block; padding: .25rem .75rem; border-radius: 9999px; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .badge-pago { background: rgb(1 97 239); color: #fff; }
+  .badge-gratis { background: rgb(16 185 129); color: #fff; }
+  .btn-vs { display: inline-block; padding: .625rem 1.25rem; border-radius: .5rem; font-weight: 700; color: #fff; text-decoration: none; }
+  .btn-pago { background: rgb(1 97 239); }
+  .btn-gratis { background: rgb(16 185 129); }
+  .btn-ghost { background: transparent; border: 1px solid rgb(255 255 255 / 40%); }
+  .cat-badge { display: inline-block; padding: .2rem .6rem; border-radius: 9999px; background: rgb(1 97 239 / 20%); color: rgb(147 197 253); font-size: .75rem; font-weight: 700; }
+  .vs-name { font-size: 1.25rem; font-weight: 800; color: #fff; margin: .5rem 0; }
+  .vs-price { font-size: 1.5rem; font-weight: 800; color: #fff; margin: .25rem 0 1rem; }
+  .vs-note { font-size: .875rem; color: rgb(229 236 246 / 80%); margin: .75rem 0; }
+  .vs-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .home-layout { display: grid; gap: 2rem; }
+  @media (min-width: 1024px) { .home-layout { grid-template-columns: 1fr 300px; } }
+  .home-posts-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .home-posts-grid { grid-template-columns: repeat(2, 1fr); } }
+  .sidebar-box { border: 1px solid rgb(255 255 255 / 12%); border-radius: 1rem; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .sidebar-title { font-weight: 800; color: #fff; margin-bottom: .75rem; font-size: 1rem; }
+  .search-input { width: 100%; padding: .625rem .875rem; border-radius: .5rem; border: 1px solid rgb(255 255 255 / 20%); background: rgb(255 255 255 / 5%); color: #fff; }
+  .free-name { color: rgb(52 211 153); font-weight: 700; }
+  .paid-name { color: rgb(226 232 240); }
 </style>`;
 }, "/Users/mac/Documents/Projects/lifestyle/mkt/tudonofree/site/src/components/CustomStyles.astro", void 0);
 // src/components/common/ApplyColorMode.astro
