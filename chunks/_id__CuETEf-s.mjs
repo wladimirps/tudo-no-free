@@ -1,0 +1,67 @@
+globalThis.process ??= {};
+globalThis.process.env ??= {};
+import { r as __exportAll } from "./rolldown-runtime_Dh9938uW.mjs";
+import { I as url, M as string, T as object, p as array } from "./schemas_DgbRFmg0.mjs";
+import { i as unwrapResult, r as handleError, t as apiError } from "./error-DrLQblU6_CK_nxkYI.mjs";
+import { t as Role } from "./types-ndj-bYfi_DbRI2GJl.mjs";
+import { n as parseBody, t as isParseError } from "./parse-rAzyg9TY_BoNOWn1k.mjs";
+import { a as handleOAuthClientUpdate, n as handleOAuthClientDelete, r as handleOAuthClientGet } from "./oauth-clients-DslE-sLA_C5bbavU_.mjs";
+import "./dist_LzGx_Ytf.mjs";
+// node_modules/emdash/dist/astro/routes/api/admin/oauth-clients/_id_.mjs
+var _id__exports = /* @__PURE__ */ __exportAll({
+	DELETE: () => DELETE,
+	GET: () => GET,
+	PUT: () => PUT,
+	prerender: () => false
+});
+var updateClientSchema = object({
+	name: string().min(1).max(255).optional(),
+	redirectUris: array(url("Each redirect URI must be a valid URL")).min(1, "At least one redirect URI is required").optional(),
+	scopes: array(string()).nullable().optional()
+});
+/**
+* Get a single OAuth client.
+*/
+var GET = async ({ params, locals }) => {
+	const { emdash, user } = locals;
+	if (!emdash?.db) return apiError("NOT_CONFIGURED", "EmDash is not initialized", 500);
+	if (!user || user.role < Role.ADMIN) return apiError("FORBIDDEN", "Admin privileges required", 403);
+	const clientId = params.id;
+	if (!clientId) return apiError("VALIDATION_ERROR", "Client ID is required", 400);
+	return unwrapResult(await handleOAuthClientGet(emdash.db, clientId));
+};
+/**
+* Update an OAuth client.
+*/
+var PUT = async ({ params, request, locals }) => {
+	const { emdash, user } = locals;
+	if (!emdash?.db) return apiError("NOT_CONFIGURED", "EmDash is not initialized", 500);
+	if (!user || user.role < Role.ADMIN) return apiError("FORBIDDEN", "Admin privileges required", 403);
+	const clientId = params.id;
+	if (!clientId) return apiError("VALIDATION_ERROR", "Client ID is required", 400);
+	try {
+		const body = await parseBody(request, updateClientSchema);
+		if (isParseError(body)) return body;
+		return unwrapResult(await handleOAuthClientUpdate(emdash.db, clientId, body));
+	} catch (error) {
+		return handleError(error, "Failed to update OAuth client", "CLIENT_UPDATE_ERROR");
+	}
+};
+/**
+* Delete an OAuth client.
+*/
+var DELETE = async ({ params, locals }) => {
+	const { emdash, user } = locals;
+	if (!emdash?.db) return apiError("NOT_CONFIGURED", "EmDash is not initialized", 500);
+	if (!user || user.role < Role.ADMIN) return apiError("FORBIDDEN", "Admin privileges required", 403);
+	const clientId = params.id;
+	if (!clientId) return apiError("VALIDATION_ERROR", "Client ID is required", 400);
+	try {
+		return unwrapResult(await handleOAuthClientDelete(emdash.db, clientId));
+	} catch (error) {
+		return handleError(error, "Failed to delete OAuth client", "CLIENT_DELETE_ERROR");
+	}
+};
+// \0virtual:astro:page:node_modules/emdash/dist/astro/routes/api/admin/oauth-clients/_id_@_@mjs
+var page = () => _id__exports;
+export { page };

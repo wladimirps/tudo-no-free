@@ -2,8 +2,7 @@
 
 Código do site **Tudo no Free** (apps open source do GitHub), rodando como
 Cloudflare Worker `meu-site-34podv` em
-https://meu-site-34podv.wladimirps.workers.dev/ (futuro:
-https://apps.tudonofree.com).
+https://meu-site-34podv.wladimirps.workers.dev/ em https://apps.tudonofree.com.
 
 > Este repositório guarda o **pacote implantado** (build Astro + EmDash CMS),
 > baixado da Cloudflare via API em 08/12/2026 — não o projeto-fonte original.
@@ -41,10 +40,8 @@ de deploy as decodifica de volta para binário antes de publicar.
 Não edite os `.b64` à mão: troque o arquivo original e gere o `.b64`
 com `base64 -w0 arquivo > arquivo.b64`.
 
-## Para mudar o tema (ex.: tirar os restos do "SiteSemHosting")
+## Para mudar o tema
 
-Os textos do tema (cabeçalho, rodapé, modal de captura) estão dentro
-dos arquivos em `chunks/` — procure por `SiteSemHosting` e
-`Bruno Medeiros` e ajuste. Depois é só commitar na `main`: o deploy é
-automático. Teste sempre no endereço `*.workers.dev` antes de apontar
-o domínio definitivo.
+Os textos do tema (cabeçalho, rodapé, modal de captura) já foram limpos
+em 09/12/2026 (remoção da marca do tema original).
+Depois é só commitar na `main`: o deploy é automático.

@@ -1,0 +1,21 @@
+name = "meu-site-34podv"
+main = "entry.mjs"
+compatibility_date = "2026-02-24"
+compatibility_flags = ["nodejs_compat"]
+
+# Arquivos estáticos do site (JS/CSS/fontes/imagens do build Astro).
+# O Worker os serve pela binding ASSETS quando nenhuma rota responde.
+assets = { directory = "./public" }
+
+[[d1_databases]]
+binding = "DB"
+database_name = "meu-site-34podv-db"
+database_id = "26bfa933-f7ad-42b2-bd99-36dd37433c11"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "meu-site-34podv-media"
+
+[[kv_namespaces]]
+binding = "SESSION"
+id = "5279f0c4fb634e6da4b747164034b598"
